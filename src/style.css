@@ -71,14 +71,16 @@ header {
   font-weight: 500;
 }
 .brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26em;
   font: 600 32px/0.9 var(--serif);
   letter-spacing: -0.065em;
   margin-right: 1vw;
 }
-sup {
-  font: 15px sans-serif;
-  vertical-align: top;
-  margin-left: 4px;
+.brand img {
+  width: 1.13em;
+  height: 1.13em;
 }
 .about,
 .close {
@@ -229,9 +231,13 @@ footer {
   bottom: -1vh;
 }
 footer span:last-child:before {
-  content: "✳";
-  margin-right: 11px;
-  font-size: 15px;
+  content: "";
+  display: inline-block;
+  background: url(/logo.svg) center/contain no-repeat;
+  width: 17px;
+  height: 17px;
+  vertical-align: middle;
+  margin-right: 8px;
 }
 dialog {
   color: inherit;
@@ -246,7 +252,7 @@ dialog > div {
 }
 dialog h2 {
   font-size: 40px;
-  margin: 28px 0;
+  margin: 12px 0 22px;
 }
 dialog p {
   font-size: 16px;
@@ -641,5 +647,16 @@ main[data-live] .orbit {
   }
   .depth input {
     max-width: 45vw;
+  }
+}
+@media (max-width: 365px) {
+  .brand {
+    font-size: 22px;
+  }
+  .about {
+    gap: 6px;
+    padding: 9px 10px;
+    white-space: nowrap;
+    font-size: 12px;
   }
 }

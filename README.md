@@ -1,4 +1,6 @@
-# TumorSight
+# <img src="public/icon-192.png" width="40" alt="" align="absmiddle"> TumorSight
+
+[Explore TumorSight](https://tumorsight-nine.vercel.app/) · [Vector logo](public/logo.svg)
 
 A full-colour, scroll-controlled anatomy study for a proposed 2D brain MRI research prototype. Run `npm ci` and `npm run dev`. Build a static site in `dist` with `npm run build`.
 

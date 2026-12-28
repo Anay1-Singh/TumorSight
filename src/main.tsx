@@ -99,7 +99,8 @@ function App() {
     <main ref={root} data-step={active} data-hidden={hidden}>
       <header>
         <button className="brand" onClick={() => go(0)}>
-          TumorSight<sup>✳</sup>
+          <img src="/logo.svg" width="36" height="36" alt="" />
+          TumorSight
         </button>
         <button onClick={() => go(1)}>Anatomy</button>
         <button
@@ -255,6 +256,7 @@ function App() {
           >
             ×
           </button>
+          <img src="/logo.svg" width="42" height="42" alt="" />
           <h2>
             {evaluation ? (
               "Evaluation plan"
