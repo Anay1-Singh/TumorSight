@@ -1,0 +1,14 @@
+node_modules/
+dist/
+*.png
+*.gz
+*.log
+*.gii
+previous-cutaway/
+opening/
+quality/
+preview-positions.json
+.vercel/
+.env*
+*.nii
+*.dcm

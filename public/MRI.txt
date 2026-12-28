@@ -1,0 +1,33 @@
+Credits for the rendered anatomical animation
+
+Outer hemispheres
+Modified fsaverage pial geometry from FreeSurfer via TemplateFlow.
+https://www.templateflow.org/templates/fsaverage/
+See FreeSurfer.txt for licence terms. The materials and vessels are illustrative.
+
+Internal anatomy
+Klein A and Tourville J (2012), Mindboggle DKT31 labels, curated by O. Esteban.
+https://doi.org/10.3389/fnins.2012.00171
+https://github.com/templateflow/tpl-MNI152NLin2009cAsym/blob/master/atlas-DKT31_description.json
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Selected label regions were grouped, converted to meshes, smoothed, coloured
+and displaced to show their shapes. The display omits small structures.
+Ventricular shapes represent spaces, not solid tissue.
+The branching vessels and fibre bundles are original illustrative geometry.
+Their paths do not come from the atlas or an individual scan.
+
+Tumour illustration
+Medical Segmentation Decathlon, Task 01 BrainTumour, release 2.0.
+BraTS 2016/2017 contributors. Case BRATS_206, labelsTr.
+Antonelli et al., The Medical Segmentation Decathlon, Nature Communications 13,
+4128 (2022). https://doi.org/10.1038/s41467-022-30695-9
+https://msd-for-monai.s3-us-west-2.amazonaws.com/Task01_BrainTumour.tar
+The archive dataset.json lists CC BY-SA 4.0.
+The adapted tumour illustration is licensed under the same terms.
+https://creativecommons.org/licenses/by-sa/4.0/
+
+Labels 2 and 3 were combined, filtered and reduced to their largest connected
+component. The surface was meshed and smoothed. Colour, lighting, placement,
+rotation and texture are artistic choices. This is not a model prediction,
+a depiction of the patient’s anatomy or a clinically registered atlas.
+No endorsement by the data providers is implied.
