@@ -1,0 +1,42 @@
+{
+  "device": "cpu",
+  "torch": "2.8.0+cpu",
+  "models": [
+    {
+      "base_channels": 16,
+      "output_shapes": [
+        [
+          1,
+          1,
+          128,
+          128
+        ],
+        [
+          4,
+          1,
+          128,
+          128
+        ]
+      ],
+      "parameters": 1942289
+    },
+    {
+      "base_channels": 8,
+      "output_shapes": [
+        [
+          1,
+          1,
+          128,
+          128
+        ],
+        [
+          4,
+          1,
+          128,
+          128
+        ]
+      ],
+      "parameters": 486409
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "split_sha256": "6d56e03d6d8e339e97ec3de0763104bc230d65ba2aa898514674948ee94159ec",
+  "splits": {
+    "train": {
+      "pairs": 2144,
+      "patients": 163
+    },
+    "validation": {
+      "pairs": 449,
+      "patients": 35
+    },
+    "test": {
+      "pairs": 471,
+      "patients": 35
+    }
+  },
+  "total_pairs": 3064,
+  "shared_patient_ids": 0,
+  "missing_masks": 0,
+  "shape_mismatches": 0
+}

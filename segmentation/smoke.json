@@ -1,0 +1,18 @@
+{
+  "device": "cpu",
+  "seed": 42,
+  "split": "train",
+  "slices": 20,
+  "batch_size": 4,
+  "epochs": 2,
+  "optimizer": "Adam",
+  "lr": 0.001,
+  "objective": "BCEWithLogits + soft Dice loss",
+  "steps": 10,
+  "epoch_mean_loss": [
+    1.6873870611190795,
+    1.6075848817825318
+  ],
+  "mean_decreased": true,
+  "strictly_decreasing": false
+}

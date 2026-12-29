@@ -4,6 +4,12 @@
 
 A full-colour, scroll-controlled anatomy study for a proposed 2D brain MRI research prototype. Run `npm ci` and `npm run dev`. Build a static site in `dist` with `npm run build`.
 
+The [PyTorch classifier baseline](classifier/README.md) runs separately from the landing page. Cheng v8 supports tumour-type classification only. A four-class run requires verified no-tumour controls.
+
+[Research progress](PROGRESS.md) · [Segmentation and CPU checks](segmentation/README.md) · [Live demo](https://tumorsight-nine.vercel.app/)
+
+Patient records, model weights and detailed confirmation outputs stay local. The progress report includes aggregate findings and identifies local sources.
+
 ## Animation
 
 Drag the model in any direction or focus it and use the arrow keys. Labels follow the selected surface points. Scrolling blends the model back to the guided angle as playback continues. Reset view, a double-click or Home restores the angle in place. On touch screens, swipe outside the model to scroll. The frame slider seeks immediately. Scroll playback moves at 48 timeline frames per second until it reaches the requested position. Reduced motion skips the travel.

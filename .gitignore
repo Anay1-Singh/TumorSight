@@ -13,3 +13,10 @@ preview-positions.json
 .env*
 *.nii
 *.dcm
+
+classifier/local/
+__pycache__/
+*.mat
+*.pt
+splits.csv
+slices.csv
