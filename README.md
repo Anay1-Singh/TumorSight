@@ -2,7 +2,7 @@
 
 [Explore TumorSight](https://tumorsight-nine.vercel.app/) · [Vector logo](public/logo.svg)
 
-A full-colour, scroll-controlled anatomy study for a proposed 2D brain MRI research prototype. Run `npm ci` and `npm run dev`. Build a static site in `dist` with `npm run build`.
+A full-colour, scroll-controlled anatomy study for a 2D brain MRI research prototype. Run `npm ci` and `npm run dev`. Build a static site in `dist` with `npm run build`.
 
 The [PyTorch classifier baseline](classifier/README.md) runs separately from the landing page. Cheng v8 supports tumour-type classification only. A four-class run requires verified no-tumour controls.
 
@@ -18,7 +18,7 @@ WebGL 2 interpolates the 337 camera and part transforms at display refresh. The 
 
 The sequence consists of 337 individually rendered 1440 × 1440 WebP images. The hemispheres separate to reveal the ventricles, thalami, putamen and other deep structures. The final move approaches a 3D tumour-core mesh and turns around it. The frame slider and the page scrollbar drive the same sequence. The browser decodes a small moving window of frames. The projected label positions are stored in `src/positions.json`.
 
-The project does not report model results. This is an exploded anatomical illustration assembled from separate datasets. The coloured ventricle models represent spaces. The fibre fan and branching vessels are hand-designed curves rendered as tapered tubes. Spacing, tumour placement, lighting and tissue colours are illustrative. The animation is not a patient reconstruction or a diagnostic tool. Medical decisions require a doctor.
+The Results panel reports the [held-out three-class baseline](src/baseline.json). The animation is independent of the classifier. This is an exploded anatomical illustration assembled from separate datasets. The coloured ventricle models represent spaces. The fibre fan and branching vessels are hand-designed curves rendered as tapered tubes. Spacing, tumour placement, lighting and tissue colours are illustrative. The animation is not a patient reconstruction or a diagnostic tool. Medical decisions require a doctor.
 
 ## Verification
 

@@ -5,6 +5,7 @@ import "@fontsource-variable/eb-garamond";
 import "@fontsource-variable/eb-garamond/wght-italic.css";
 import { runStory, stops, duration } from "./story";
 import "./style.css";
+import { Results, macroF1 } from "./Results";
 
 const steps = [
   [
@@ -12,7 +13,7 @@ const steps = [
     "Tumor",
     "Sight",
     "Brain MRI research",
-    "Deep learning for detecting, classifying and outlining brain tumours in 2D MRI slices.",
+    `Our classifier scored ${macroF1} macro F1 across three tumour types on held-out MRI slices.`,
   ],
   [
     "Cortex",
@@ -53,15 +54,15 @@ const steps = [
     "Zoom",
     "Into the",
     "tumour",
-    "BraTS 206",
-    "The camera moves around the tumour core. The colours and surface detail are an artist’s interpretation of its shape.",
+    "Segmentation in progress",
+    "This outline comes from a labelled scan. Our U-Net has passed a pipeline check. Its segmentation quality is still unmeasured.",
   ],
   [
     "Tumour",
     "Tumour",
     "core",
-    "3D reference model",
-    "This model shows the largest connected part of the labelled core. The research project studies individual 2D MRI slices.",
+    `${macroF1} macro F1 · Test set`,
+    "We tested tumour type on 471 slices from 35 patients. Detecting whether a tumour is present remains untested.",
   ],
 ];
 function go(i: number) {
@@ -94,6 +95,11 @@ function App() {
   const [evaluation, showEvaluation] = useState(false);
   const root = useRef<HTMLElement>(null);
   const panel = useRef<HTMLDialogElement>(null);
+  function openPanel(results: boolean) {
+    showEvaluation(results);
+    panel.current?.showModal();
+    panel.current?.scrollTo(0, 0);
+  }
   useEffect(() => runStory(root.current!, setActive), []);
   return (
     <main ref={root} data-step={active} data-hidden={hidden}>
@@ -103,21 +109,8 @@ function App() {
           TumorSight
         </button>
         <button onClick={() => go(1)}>Anatomy</button>
-        <button
-          onClick={() => {
-            showEvaluation(true);
-            panel.current?.showModal();
-          }}
-        >
-          Evaluation
-        </button>
-        <button
-          className="about"
-          onClick={() => {
-            showEvaluation(false);
-            panel.current?.showModal();
-          }}
-        >
+        <button onClick={() => openPanel(true)}>Results</button>
+        <button className="about" onClick={() => openPanel(false)}>
           About project <span aria-hidden="true">+</span>
         </button>
       </header>
@@ -179,6 +172,11 @@ function App() {
               <div className="note">
                 <strong>{label}</strong>
                 <p>{text}</p>
+                {i === active && (i === 0 || i === 7) && (
+                  <button className="compare" onClick={() => openPanel(true)}>
+                    View results ↗
+                  </button>
+                )}
                 {i === active && i > 0 && i < 7 && (
                   <button
                     className="compare"
@@ -243,7 +241,7 @@ function App() {
       </footer>
       <dialog
         ref={panel}
-        aria-label={evaluation ? "Evaluation plan" : "About TumorSight"}
+        aria-label={evaluation ? "Research results" : "About TumorSight"}
         onClick={(e) => {
           if (e.target === panel.current) panel.current.close();
         }}
@@ -259,33 +257,20 @@ function App() {
           <img src="/logo.svg" width="42" height="42" alt="" />
           <h2>
             {evaluation ? (
-              "Evaluation plan"
+              <>
+                Research <em>results</em>
+              </>
             ) : (
               <>
                 About <em>TumorSight</em>
               </>
             )}
           </h2>
-          <button
-            className="compare"
-            onClick={() => showEvaluation(!evaluation)}
-          >
-            {evaluation ? "About project" : "Evaluation plan"}
+          <button className="compare" onClick={() => openPanel(!evaluation)}>
+            {evaluation ? "About project" : "View results"}
           </button>
           {evaluation ? (
-            <>
-              <p>
-                A pretrained ResNet50 will classify 224 × 224 slices as glioma,
-                meningioma, pituitary tumour or no tumour. A 2D U-Net will
-                segment 256 × 256 slices. All slices from one patient will stay
-                in one split. Only measurements from held-out patients will
-                appear here. Test results are pending.
-              </p>
-              <p>
-                Classification will use precision, recall and F1 per class, plus
-                a confusion matrix. Segmentation will use Dice and IoU.
-              </p>
-            </>
+            <Results />
           ) : (
             <>
               <p>

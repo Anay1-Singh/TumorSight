@@ -1,0 +1,61 @@
+{
+  "classes": [
+    "glioma",
+    "meningioma",
+    "pituitary"
+  ],
+  "splits": {
+    "train": {
+      "slices": 2144,
+      "patients": 163
+    },
+    "validation": {
+      "slices": 449,
+      "patients": 35
+    },
+    "test": {
+      "slices": 471,
+      "patients": 35
+    }
+  },
+  "test": {
+    "per_class": {
+      "glioma": {
+        "precision": 0.9517543859649122,
+        "recall": 0.857707509881423,
+        "f1": 0.9022869022869023,
+        "support": 253
+      },
+      "meningioma": {
+        "precision": 0.6060606060606061,
+        "recall": 0.8333333333333334,
+        "f1": 0.7017543859649122,
+        "support": 72
+      },
+      "pituitary": {
+        "precision": 0.9513888888888888,
+        "recall": 0.9383561643835616,
+        "f1": 0.9448275862068966,
+        "support": 146
+      }
+    },
+    "macro_f1": 0.8496229581529037,
+    "confusion_matrix": [
+      [
+        217,
+        31,
+        5
+      ],
+      [
+        10,
+        60,
+        2
+      ],
+      [
+        1,
+        8,
+        137
+      ]
+    ]
+  }
+}
